@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Retrô</title>
+    <style>
+        /* Importando uma fonte digital para o visor */
+        @import url('https://fonts.cdnfonts.com/css/digital-numbers');
+
+        body {
+            background-color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Corpo da Calculadora */
+        .calculator {
+            background-color: #c0c0c0; /* Cinza clássico de eletrônico antigo */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 
+                inset -4px -4px 0px #808080, 
+                inset 4px 4px 0px #ffffff,
+                10px 10px 20px rgba(0,0,0,0.5);
+            width: 320px;
+            max-width: 90%;
+        }
+
+        /* Visor de Cristal Líquido */
+        .display {
+            background-color: #9ead86; /* Verde LCD antigo */
+            color: #2b3026;
+            font-family: 'Digital Numbers', sans-serif;
+            font-size: 2rem;
+            text-align: right;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 4px solid #808080;
+            border-radius: 4px;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+            height: 40px;
+            overflow: hidden;
+        }
+
+        /* Grade de Botões */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            height: 55px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: #dcdcdc;
+            box-shadow: 
+                inset -3px -3px 0px #808080, 
+                inset 2px 2px 0px #ffffff,
+                2px 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.1s;
+            color: #333;
+        }
+
+        button:active {
+            box-shadow: inset 2px 2px 0px #808080;
+            transform: translateY(2px);
+        }
+
+        /* Cores dos Botões Especiais */
+        .operator { background-color: #e0e0e0; color: #d35400; }
+        .equal { background-color: #f39c12; grid-column: span 2; }
+        .clear { background-color: #e74c3c; color: white; }
+
+        /* Estilo responsivo extra para telas muito pequenas */
+        @media (max-width: 350px) {
+            .calculator { padding: 15px; }
+            button { height: 45px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="appendValue('/')" class="operator">/</button>
+        <button onclick="appendValue('*')" class="operator">×</button>
+        <button onclick="deleteLast()" class="operator">DEL</button>
+        
+        <button onclick="appendValue('7')">7</button>
+        <button onclick="appendValue('8')">8</button>
+        <button onclick="appendValue('9')">9</button>
+        <button onclick="appendValue('-')" class="operator">-</button>
+        
+        <button onclick="appendValue('4')">4</button>
+        <button onclick="appendValue('5')">5</button>
+        <button onclick="appendValue('6')">6</button>
+        <button onclick="appendValue('+')" class="operator">+</button>
+        
+        <button onclick="appendValue('1')">1</button>
+        <button onclick="appendValue('2')">2</button>
+        <button onclick="appendValue('3')">3</button>
+        <button onclick="calculate()" class="equal">=</button>
+        
+        <button onclick="appendValue('0')" style="grid-column: span 2;">0</button>
+        <button onclick="appendValue('.')">.</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function appendValue(value) {
+        if (display.innerText === '0' && value !== '.') {
+            display.innerText = value;
+        } else {
+            display.innerText += value;
+        }
+    }
+
+    function clearDisplay() {
+        display.innerText = '0';
+    }
+
+    function deleteLast() {
+        if (display.innerText.length > 1) {
+            display.innerText = display.innerText.slice(0, -1);
+        } else {
+            display.innerText = '0';
+        }
+    }
+
+    function calculate() {
+        try {
+            // Eval resolve a string matemática. 
+            // Para projetos reais, recomenda-se um parser matemático mais seguro.
+            display.innerText = eval(display.innerText.replace('×', '*'));
+        } catch {
+            display.innerText = "Error";
+            setTimeout(clearDisplay, 1500);
+        }
+    }
+</script>
+
+</body>
+</html>
